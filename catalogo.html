@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Tienda Gamer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Tienda Gamer</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="registro.html">Registro</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="soporte.html">Soporte</a></li>
+                <li><a href="eventos.html">Eventos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="catalogo">
+        <h2>Catálogo de Productos</h2>
+        <div id="filtro">
+            <select id="filtroCategoria">
+                <option value="todos">Todos</option>
+                <option value="Juegos de Mesa">Juegos de Mesa</option>
+                <option value="Accesorios">Accesorios</option>
+                <option value="Consolas">Consolas</option>
+                <option value="Computadores Gamer">Computadores Gamer</option>
+                <option value="Mouse">Mouse</option>
+                <option value="Mousepad">Mousepad</option>
+                <option value="Sillas Gamer">Sillas Gamer</option>
+                <option value="Poleras Personalizadas">Poleras Personalizadas</option>
+            </select>
+            <input type="text" id="busqueda" placeholder="Buscar productos...">
+        </div>
+        <div id="productos"></div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Tienda Gamer</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

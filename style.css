@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Orbitron:wght@500&display=swap');
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #000000;
+    color: #FFFFFF;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: #1E90FF; 
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.logo h1 {
+    font-size: 36px;
+    margin-left: 20px;
+}
+
+nav {
+    background-color: #333;
+    padding: 10px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav ul li {
+    margin: 0 10px;
+}
+
+nav ul li a {
+    color: #D3D3D3; 
+    text-decoration: none;
+    font-size: 18px;
+}
+
+nav ul li a:hover {
+    color: #39FF14; 
+}
+
+#registro {
+    padding: 20px;
+    background-color: #222;
+}
+
+#registro form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: auto;
+}
+
+#registro label {
+    margin-bottom: 8px;
+}
+
+#registro input {
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+}
+
+#registro button {
+    background-color: #39FF14; 
+    border: none;
+    padding: 12px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#registro button:hover {
+    background-color: #28a745;
+}
+
+#soporte button{
+    background-color: #39ff14;
+    border: none;
+    padding: 12px;
+    color: #fff;
+    font-size: 16px;
+    cursor:pointer;
+}
+#soporte button:hover{
+    background-color: #28a745;
+}
+
+/* Catálogo de productos */
+#catalogo {
+    padding: 20px;
+    background-color: #222;
+}
+
+#filtro {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+#filtro select, #filtro input {
+    padding: 10px;
+    background-color: #333;
+    border: 1px solid #555;
+    color: #fff;
+}
+
+/* Productos */
+#productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.producto {
+    background-color: #333;
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid #444;
+    width: calc(33.333% - 20px);
+    box-sizing: border-box;
+}
+
+.producto h3 {
+    font-size: 20px;
+    color: #39FF14;
+}
+
+.producto p {
+    color: #D3D3D3;
+}
+
+.producto button {
+    background-color: #1E90FF;
+    border: none;
+    padding: 10px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.producto button:hover {
+    background-color: #007bff;
+}
+
+footer {
+    background-color: #333;
+    padding: 20px;
+    text-align: center;
+}
+
+footer a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 24px;
+}
+
+footer a:hover {
+    color: #39FF14;
+}

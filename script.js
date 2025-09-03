@@ -1,4 +1,12 @@
+const CLP = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
+
 let carrito = [];
+try {
+    carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+} catch (_){
+    carrito = [];
+
+}
 
 const productos = [
     { codigo: 'JM001', categoria: 'Juegos de Mesa', nombre: 'Catan', precio: 29990, descripcion: 'Un clásico juego de estrategia donde los jugadores compiten por colonizar y expandirse en la isla de Catan. Ideal para 3-4 jugadores y perfecto para noches de juego en familia o con amigos.' },
@@ -13,10 +21,36 @@ const productos = [
     { codigo: 'PP001', categoria: 'Poleras Personalizadas', nombre: 'Polera Gamer Personalizada \'Level-Up\'', precio: 14990, descripcion: 'Una camiseta cómoda y estilizada, con la posibilidad de personalizarla con tu gamer tag o diseño favorito.' },
 ];
 
+const articulosBlog = [
+    {Titulo: 'Lanzamientos de Juegos en 2025', Contenido: 'Descubre los juegos más esperados que se lanzarán en 2025, incluyendo títulos de franquicias populares y nuevas IPs que prometen revolucionar la industria.'},
+    {Titulo: 'Tendencias en Hardware para Gamers', Contenido: 'Explora las últimas tendencias en hardware para gamers, desde tarjetas gráficas de última generación hasta periféricos innovadores que mejoran la experiencia de juego.'},
+    {Titulo: 'Consejos para Mejorar tu Rendimiento en Juegos Competitivos', Contenido: 'Obtén consejos prácticos para mejorar tu rendimiento en juegos competitivos, incluyendo estrategias de juego, configuración de hardware y técnicas de entrenamiento.'},
+];
+
+
+function mostrarArticulosBlog() {
+    const contenedorBlog = document.getElementById('blogArticulos');
+    if (!contenedorBlog) return;
+    contenedorBlog.innerHTML = "";
+
+    articulosBlog.forEach(articulo => {
+        const divArticulo = document.createElement('div');
+        divArticulo.classList.add('articulo');
+        divArticulo.innerHTML = `
+             
+            <h3>${articulo.Titulo}</h3>
+            <p>${articulo.Contenido}</p>
+            
+        `;
+        contenedorBlog.appendChild(divArticulo);
+    }); 
+
+};
+
 function cargarProductos(categoria = 'todos') {
     const contenedorProductos = document.getElementById('productos');
+    if (!contenedorProductos) return;
     contenedorProductos.innerHTML = ""; 
-
     productos
         .filter(producto => categoria === 'todos' || producto.categoria === categoria)
         .forEach(producto => {
@@ -41,28 +75,67 @@ function verDetalleProducto(codigo) {
 
 function agregarAlCarrito(nombre, precio) {
     carrito.push({ nombre, precio });
+    
+    localStorage.setItem('carrito', JSON.stringify(carrito));
     actualizarCarrito(); 
 }
 
 function actualizarCarrito() {
     const carritoItems = document.getElementById('carritoItems');
     const totalCarrito = document.getElementById('totalCarrito');
+    const miniTotal     = document.getElementById('miniTotal');
+
+    if (carritoItems) carritoItems.innerHTML = "";
     
-    carritoItems.innerHTML = "";
     let total = 0;
 
     carrito.forEach(item => {
-        const li = document.createElement('li');
-        li.textContent = `${item.nombre} - $${item.precio}`;
-        carritoItems.appendChild(li);
-        total += item.precio;
+        total += Number(item.precio);
+    
+        if (carritoItems) {
+            const li = document.createElement('li');
+            li.textContent = `${item.nombre} - ${CLP.format(item.precio)}`;
+            carritoItems.appendChild(li);
+        }
     });
 
-    totalCarrito.textContent = `Total: $${total} CLP`;
+    if (miniTotal) miniTotal.textContent = CLP.format(total);
+    if (totalCarrito) totalCarrito.textContent = CLP.format(total);
+    console.log('carrito', carrito);
 }
 
-document.getElementById('filtroCategoria').addEventListener('change', function(e) {
-    cargarProductos(e.target.value);
-});
+/* GUARDA EL CARRO Y SE MUESTRA EN TODAS LOS HTML */
+function renderizarCarrito() {
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    actualizarCarrito();
+} 
 
-cargarProductos();
+
+function vaciarCarrito() {
+    carrito = [];
+    localStorage.removeItem('carrito'); 
+    actualizarCarrito();
+    alert('Carrito vaciado');
+}
+
+const filtroCategoria = document.getElementById('filtroCategoria');
+if (filtroCategoria) {
+  filtroCategoria.addEventListener('change', e => cargarProductos(e.target.value));
+  cargarProductos();
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+    try { carrito = JSON.parse(localStorage.getItem('carrito')) || []; } catch (e) { carrito = []; }
+    actualizarCarrito();
+
+    const botonVaciar = document.getElementById('vaciarCarrito');
+    if (botonVaciar) {
+        botonVaciar.addEventListener('click', () => {
+            if (confirm('¿Deseas vaciar el carrito?')) vaciarCarrito();
+        });
+    }
+
+
+    mostrarArticulosBlog();
+});

@@ -167,3 +167,29 @@ footer a {
 footer a:hover {
     color: #39FF14;
 }
+
+/*blog*/
+#blog {
+    padding: 20px;
+    background-color: #222;
+}
+
+#blog article {
+    margin-bottom: 20px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 20px;
+}
+
+#blog h3 {
+    color: #1E90FF;
+}
+
+/* carrito */
+
+.carrito button {
+    background-color: #1E90FF;
+    border: none;
+    padding: 10px;
+    color: #fff;
+    cursor: pointer;
+}

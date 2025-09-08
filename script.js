@@ -1,5 +1,7 @@
 const CLP = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
 
+
+
 let carrito = [];
 try {
     carrito = JSON.parse(localStorage.getItem('carrito')) || [];
@@ -7,6 +9,21 @@ try {
     carrito = [];
 
 }
+
+let users = [
+    { nombre: 'admin', email: 'admin@admin', edad: 30, institucion: 'AdminCorp', contrasenna: 'admin123'},
+    { nombre: 'gustabo', email: 'gustabo@gmail.com', edad: 10, institucion: 'DuocUC', contrasenna: 'gustavofeo'}
+];
+
+// cargar usuarios guardados (si existen) — preservar admin si faltara
+try {
+    const storedUsers = JSON.parse(localStorage.getItem('users'));
+    if (Array.isArray(storedUsers) && storedUsers.length) {
+        const hasAdmin = storedUsers.some(u => u.email === 'admin@admin');
+        users = storedUsers.slice();
+        if (!hasAdmin) users.unshift({ nombre: 'admin', email: 'admin@admin', edad: 30, institucion: 'AdminCorp', contrasenna: 'admin123' });
+    }
+} catch (e) { /* ignorar */ }
 
 const productos = [
     { codigo: 'JM001', categoria: 'Juegos de Mesa', nombre: 'Catan', precio: 29990, descripcion: 'Un clásico juego de estrategia donde los jugadores compiten por colonizar y expandirse en la isla de Catan. Ideal para 3-4 jugadores y perfecto para noches de juego en familia o con amigos.' },
@@ -138,4 +155,55 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
     mostrarArticulosBlog();
+});
+
+
+/* LOGIN Y REGISTRO */
+
+function registerUsuario(){
+    const nombre = document.getElementById('nombre').value;
+    const email  = document.getElementById('email').value;
+    const edad   = document.getElementById('edad').value;
+    const institucion = document.getElementById('institucion').value;
+    const contrasenna = document.getElementById('contrasenna').value;
+    
+
+    if (!nombre || !email || !edad || !contrasenna) {
+        alert('Por favor, completa todos los campos obligatorios.');
+        return;
+    }
+
+    users.push({ nombre, email, edad, institucion, contrasenna });
+    localStorage.setItem('users', JSON.stringify(users));
+
+    alert(`Gracias por registrarte, ${nombre}. Has recibido un descuento del 10% en tu próxima compra!`);
+
+}
+
+document.getElementById('registroForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    registerUsuario();
+});
+
+function loginUsuario(){
+    const loginEmail  = document.getElementById('email')?.value;
+    const loginContrasenna = document.getElementById('contrasenna')?.value;
+    console.log('login intento:', loginEmail, loginContrasenna, 'usuarios:', users);
+    const user = users.find(u => u.email === loginEmail && u.contrasenna === loginContrasenna);
+    if (user) {
+        alert(`Bienvenido de nuevo, ${user.nombre}!`);
+        if (user.email === 'admin@admin') {
+            window.location.href = 'admin.html';
+        } else {
+            window.location.href = 'index.html';
+        }
+    } else {
+        alert('Credenciales incorrectas. Por favor, intenta de nuevo.');
+    }
+}
+
+
+document.getElementById('loginForm')?.addEventListener('submit', function(e) {
+    e.preventDefault();
+    loginUsuario();
 });

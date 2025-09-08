@@ -66,8 +66,8 @@ function mostrarArticulosBlog() {
 
 function cargarProductos(categoria = 'todos') {
     const contenedorProductos = document.getElementById('productos');
-    if (!contenedorProductos) return;
     contenedorProductos.innerHTML = ""; 
+
     productos
         .filter(producto => categoria === 'todos' || producto.categoria === categoria)
         .forEach(producto => {
@@ -76,19 +76,42 @@ function cargarProductos(categoria = 'todos') {
             divProducto.innerHTML = `
                 <h3>${producto.nombre}</h3>
                 <p>Precio: $${producto.precio} CLP</p>
-                <button onclick="verDetalleProducto('${producto.codigo}')">Ver Detalle</button>
+                <button onclick="verDetalleProducto('${producto.codigo}', event)">Ver Detalle</button>
                 <button onclick="agregarAlCarrito('${producto.nombre}', ${producto.precio})">Agregar al carrito</button>
             `;
             contenedorProductos.appendChild(divProducto);
         });
 }
 
-function verDetalleProducto(codigo) {
+
+function verDetalleProducto(codigo, event) {
     const producto = productos.find(p => p.codigo === codigo);
+    console.log('Producto encontrado:', producto);
+
+    const popover = document.getElementById('popover');
+
     if (producto) {
-        alert(`Nombre: ${producto.nombre}\nDescripción: ${producto.descripcion}\nPrecio: $${producto.precio} CLP`);
+        popover.innerHTML = `
+            <strong style="color:gold">${producto.nombre}</strong><br>
+            <em style="color: white">${producto.descripcion}</em>
+            <p style="color: white">Precio: $${producto.precio.toLocaleString()} CLP</p>
+        `;
+        popover.style.left = `${event.pageX + 10}px`;
+        popover.style.top = `${event.pageY + 10}px`;
+        popover.classList.remove('hidden');
+    } else {
+        popover.innerHTML = "Producto no encontrado";
+        popover.classList.remove('hidden');
     }
 }
+
+document.addEventListener('click', function(e) {
+    const popover = document.getElementById('popover');
+    if (!popover.contains(e.target) && !e.target.matches('button')) {
+        popover.classList.add('hidden');
+    }
+});
+
 
 function agregarAlCarrito(nombre, precio) {
     carrito.push({ nombre, precio });

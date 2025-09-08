@@ -18,14 +18,8 @@
                 <li><a href="blog.html">Blog</a></li>
                 <li><a href="soporte.html">Soporte</a></li>
                 <li><a href="eventos.html">Eventos</a></li>
-                <li>
-                    <a href="carrito.html"> 🛒 </a>
-                    <span id=miniTotal> 0 </span>
-                </li>
-            </ul>    
+            </ul>
         </nav>
-        
-
     </header>
 
     <section id="catalogo">
@@ -45,12 +39,14 @@
             <input type="text" id="busqueda" placeholder="Buscar productos...">
         </div>
         <div id="productos"></div>
+        <div id="popover" class="hidden" style="position:absolute; background:rgb(68, 67, 67); border:1px solid #000; padding:10px; z-index:1000;"></div>
+        
     </section>
 
     <footer>
         <p>&copy; 2025 Tienda Gamer</p>
     </footer>
-
     <script src="script.js"></script>
+
 </body>
 </html>
